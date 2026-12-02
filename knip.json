@@ -1,10 +1,11 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "ignoreExportsUsedInFile": true,
-  "ignoreBinaries": ["dpm", "wallet-gateway"],
+  "ignoreBinaries": ["dpm"],
   "workspaces": {
     ".": {
-      "entry": ["scripts/*.mjs!", ".lintstagedrc.format.mjs"]
+      "entry": ["scripts/*.mjs!", ".lintstagedrc.format.mjs"],
+      "ignoreBinaries": ["wallet-gateway"]
     },
     "canton-connect": {
       "entry": ["src/**/*.test.{ts,tsx}"]
