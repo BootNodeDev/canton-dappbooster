@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build-dar": "node scripts/fetch-daml-deps.mjs && node scripts/build-dar.mjs",
-    "deploy-dar": "bash scripts/deploy-dar.sh"
+    "deploy-dar": "bash scripts/deploy-dar.sh",
+    "generate-bindings": "node scripts/generate-bindings.mjs"
   }
 }
