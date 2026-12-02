@@ -1,7 +1,7 @@
 
 ## Contract
 
-`daml/` holds the app's Daml model, and `dpm` from the Daml SDK 3.5 builds it. `daml/daml.yaml` pins a tested patch release, and any installed 3.5 release builds the model.
+`daml/` holds the app's Daml model, and `dpm` builds it on the Daml SDK `daml/daml.yaml` pins.
 
 | Script | What it does |
 | --- | --- |

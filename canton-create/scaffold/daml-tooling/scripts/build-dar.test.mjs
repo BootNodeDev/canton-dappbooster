@@ -4,21 +4,10 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { describe, it } from 'node:test'
-import {
-  chooseSdk,
-  installedSdks,
-  pinnedSdk,
-  sdkVersionOf,
-  withoutPackageContext,
-} from './build-dar.mjs'
+import { withoutPackageContext } from './build-dar.mjs'
 
-const EXAMPLE_DAML = path.resolve(
-  import.meta.dirname,
-  '../../../../example-dapps/amulet-vesting/daml',
-)
-
-// Lists 3.5.2 as installed, then runs `afterListing`; `onBuild` is `dpm build`. No other dpm on PATH.
-const buildWithFakeDpm = ({ afterListing = '', onBuild = '' }) => {
+// `onBuild` is `dpm build`, the only dpm on PATH; a null `mode` leaves dpm off PATH.
+const buildWithFakeDpm = ({ onBuild = '', mode = 0o755, env = {} } = {}) => {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'build-dar-'))
   try {
     fs.mkdirSync(path.join(work, 'daml'))
@@ -28,79 +17,28 @@ const buildWithFakeDpm = ({ afterListing = '', onBuild = '' }) => {
     )
     const bin = path.join(work, 'bin')
     fs.mkdirSync(bin)
-    fs.writeFileSync(
-      path.join(bin, 'dpm'),
-      `#!/bin/sh\nif [ "$1" = version ]; then\n  echo '[{"version":"3.5.2","installed":true}]'\n  ${afterListing}\n  exit 0\nfi\n${onBuild}\n`,
-      { mode: 0o755 },
-    )
-    return spawnSync(process.execPath, [path.join(import.meta.dirname, 'build-dar.mjs')], {
+    if (mode !== null) {
+      fs.writeFileSync(path.join(bin, 'dpm'), `#!/bin/sh\n${onBuild}\n`, { mode })
+    }
+
+    const run = spawnSync(process.execPath, [path.join(import.meta.dirname, 'build-dar.mjs')], {
       env: {
         ...process.env,
         CANTON_APP_DIR: work,
         PATH: [bin, '/usr/bin', '/bin'].join(path.delimiter),
+        ...env,
       },
       encoding: 'utf8',
     })
+
+    return { ...run, appDir: fs.realpathSync(work) }
   } finally {
     fs.rmSync(work, { recursive: true, force: true })
   }
 }
 
-const LISTING = [
-  { version: '3.4.11', installed: true },
-  { version: '3.5.0-snapshot.20260801.0', installed: true },
-  { version: '3.5.2', installed: true },
-  { version: '3.5.11', installed: true, active: true },
-  { version: '3.5.99', active: true },
-]
-
-describe('installed SDKs', () => {
-  it('reads every installed stable version off `dpm version --output json`', () => {
-    assert.deepEqual(installedSdks(LISTING), ['3.4.11', '3.5.2', '3.5.11'])
-  })
-
-  it('reads nothing off an empty listing', () => {
-    assert.deepEqual(installedSdks([]), [])
-  })
-})
-
-describe('SDK choice', () => {
-  it('takes the pin when it is installed, even beside a newer patch', () => {
-    assert.equal(chooseSdk(['3.5.2', '3.5.11'], '3.5.2'), '3.5.2')
-  })
-
-  it('takes the highest patch of the pin line rather than the highest string', () => {
-    assert.equal(chooseSdk(['3.5.9', '3.5.11', '3.5.10'], '3.5.2'), '3.5.11')
-  })
-
-  it('never takes another minor or major line', () => {
-    assert.equal(chooseSdk(['3.4.11', '3.6.0', '4.0.0'], '3.5.2'), undefined)
-  })
-})
-
-describe('daml.yaml pin', () => {
-  it('is the sdk-version the vesting example declares', () => {
-    assert.equal(pinnedSdk(EXAMPLE_DAML), '3.5.2')
-  })
-
-  it('reads every form dpm accepts: plain, quoted, commented', () => {
-    for (const line of [
-      'sdk-version: 3.5.2',
-      'sdk-version: "3.5.2"',
-      "sdk-version: '3.5.2'",
-      'sdk-version: 3.5.2 # tested',
-    ]) {
-      assert.equal(sdkVersionOf(`${line}\nname: x\n`), '3.5.2', line)
-    }
-  })
-
-  it('reports nothing rather than guessing when the line is missing', () => {
-    assert.equal(sdkVersionOf('name: x\nversion: 0.0.3\n'), undefined)
-  })
-})
-
 describe('dpm environment', () => {
-  it('drops every inherited package, project or SDK choice and keeps everything else', () => {
+  it('drops every inherited package or project and keeps everything else, the SDK choice too', () => {
     const inherited = {
       DAML_PACKAGE: '/elsewhere',
       DAML_PROJECT: '/elsewhere',
@@ -112,7 +50,32 @@ describe('dpm environment', () => {
       HOME: '/home/x',
       PATH: '/bin',
     }
-    assert.deepEqual(withoutPackageContext(inherited), { HOME: '/home/x', PATH: '/bin' })
+    assert.deepEqual(withoutPackageContext(inherited), {
+      DPM_SDK_VERSION: '3.5.99',
+      HOME: '/home/x',
+      PATH: '/bin',
+    })
+  })
+})
+
+describe('the build', () => {
+  it('leaves the SDK to dpm: runs it in daml/ with no DPM_SDK_VERSION of its own', () => {
+    const { status, stdout, appDir } = buildWithFakeDpm({
+      onBuild: 'echo "$(pwd -P)|$DPM_SDK_VERSION"',
+      env: { DPM_SDK_VERSION: undefined },
+    })
+
+    assert.equal(status, 0)
+    assert.equal(stdout, `${appDir}/daml|\n`)
+  })
+
+  it('passes DPM_SDK_VERSION on to dpm', () => {
+    const { stdout } = buildWithFakeDpm({
+      onBuild: 'echo "$DPM_SDK_VERSION"',
+      env: { DPM_SDK_VERSION: '3.6.4' },
+    })
+
+    assert.equal(stdout, '3.6.4\n')
   })
 })
 
@@ -121,7 +84,7 @@ describe('a failed build', () => {
     const { status, stderr } = buildWithFakeDpm({ onBuild: 'exit 3' })
 
     assert.equal(status, 1)
-    assert.match(stderr, /failed on Daml SDK 3\.5\.2 with exit code 3/)
+    assert.match(stderr, /the build failed with exit code 3/)
   })
 
   it('names the signal that killed dpm', () => {
@@ -130,9 +93,16 @@ describe('a failed build', () => {
     assert.match(stderr, /killed by SIGKILL/)
   })
 
-  it('says dpm could not run when it cannot start', () => {
-    const { stderr } = buildWithFakeDpm({ afterListing: 'rm "$0"' })
+  it('says dpm is missing when it is not on PATH', () => {
+    const { status, stderr } = buildWithFakeDpm({ mode: null })
 
-    assert.match(stderr, /dpm build could not run: ENOENT/)
+    assert.equal(status, 1)
+    assert.match(stderr, /dpm not found on PATH/)
+  })
+
+  it('says dpm could not run when it cannot start', () => {
+    const { stderr } = buildWithFakeDpm({ mode: 0o644 })
+
+    assert.match(stderr, /dpm build could not run: EACCES/)
   })
 })

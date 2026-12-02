@@ -9,7 +9,7 @@
 
 ## Run the app
 
-You need Node 24.15 or later, pnpm, the Daml SDK 3.5 (`dpm`), and Docker running.
+You need Node 24.15 or later, pnpm, the Daml SDK 3.5.2 (`dpm`), and Docker running.
 
 1. Create a project from this example, with the local network.
 
