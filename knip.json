@@ -1,7 +1,7 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "ignoreExportsUsedInFile": true,
-  "ignoreBinaries": ["dpm"],
+  "ignoreBinaries": ["dpm", "wallet-gateway"],
   "workspaces": {
     ".": {
       "entry": ["scripts/*.mjs!", ".lintstagedrc.format.mjs"]
