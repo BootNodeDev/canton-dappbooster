@@ -32,6 +32,10 @@
       "database": ".wallet-gateway/signing-store.sqlite"
     }
   },
+  "signingProviders": {
+    "walletKernel": {},
+    "participant": {}
+  },
   "idps": [
     {
       "id": "localnet",
