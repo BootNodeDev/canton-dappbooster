@@ -12,7 +12,7 @@ import { withoutPackageContext } from './build-dar.mjs'
 const APP_DIR = path.resolve(process.env.CANTON_APP_DIR ?? path.join(import.meta.dirname, '..'))
 const DAML_DIR = path.join(APP_DIR, 'daml')
 const BINDINGS_DIR = path.join(APP_DIR, 'daml.js')
-const STAMP = path.join(BINDINGS_DIR, '.sources-hash')
+export const STAMP = path.join(BINDINGS_DIR, '.sources-hash')
 
 const sources = (damlDir) =>
   fs
