@@ -111,7 +111,7 @@ stays only where it is the point: a pair the sentence contrasts, or a figure fix
 | Package manager | pnpm workspaces | Single root `pnpm-lock.yaml`; one root `pnpm install` links every workspace. Workspace layout, `linkWorkspacePackages` and `allowBuilds` live in `pnpm-workspace.yaml`. Root `package.json` orchestrates scripts via `pnpm -C <dir>` |
 | Node | 24 | Exact version pinned via root `.nvmrc`; inherits to every Node package. Root, `canton-connect`, `canton-dappbooster` and the examples declare `engines.node` at `>=24.15.0`, which is what `jsdom` 31 requires. `canton-create` and its starter declare the same, since the project the installer installs depends on the libraries |
 | Container runtime | Docker | Required by the `@bootnodedev/canton-barebones` LocalNet; nothing in this repository builds an image |
-| Wallet | `@canton-network/wallet-gateway-remote` | The CIP-0103 wallet the dApp connects to, from the Splice wallet kernel. Pinned exact in the root `devDependencies` and configured by the committed `canton-create/scaffold/localnet/wallet-gateway.config.json`, the file every project with a local network gets. `pnpm run wallet-gateway` runs it on port 3030, and `dev-stack.sh` on the app's `WALLET_GATEWAY_PORT`. Each wallet example registers it as a `RemoteAdapter` in `additionalAdapters`, which is what lets a session survive a reload |
+| Wallet | `@canton-network/wallet-gateway-remote` | The CIP-0103 wallet the dApp connects to, from the Splice wallet kernel. Pinned exact in `canton-create/scaffold/localnet/package.json` and hoisted to the root by `publicHoistPattern`, like the LocalNet, so the root `wallet-gateway` script finds its command. `knip.json` ignores that command, since no root `package.json` declares the package. Its config is the committed `canton-create/scaffold/localnet/wallet-gateway.config.json`, the file every project with a local network gets. `pnpm run wallet-gateway` runs it on port 3030, and `dev-stack.sh` on the app's `WALLET_GATEWAY_PORT`. Each wallet example registers it as a `RemoteAdapter` in `additionalAdapters`, which is what lets a session survive a reload |
 | LocalNet | `@bootnodedev/canton-barebones` | Pinned exact in `canton-create/scaffold/localnet/package.json`, the only manifest that declares it. `publicHoistPattern` in `pnpm-workspace.yaml` links it and its command into the root `node_modules`, so `pnpm exec canton-barebones` and the scaffold's scripts reach that one copy from the root. The repo commits none of its config. `canton-create/scaffold/localnet/scripts/localnet-config.mjs` scaffolds the gitignored `.canton-localnet/` from the tool's own template and turns on `validators.appUser.ui` and `sv.scanUI`. Without them, nginx serves no `/api/validator` or `/api/scan`. The Splice checkout and the runtime env land in `.canton-localnet/.generated/` |
 | Commit linting | commitlint + Husky | Enforced via root `.husky/commit-msg` |
 | Lint / format | Biome | One root `biome.json` and a single root `@biomejs/biome`; per-project specifics live in `overrides`. No per-subproject Biome install or config. `pnpm lint` = `biome check --error-on-warnings` (warnings fail); it skips standalone SVG assets |
@@ -146,7 +146,7 @@ Two things the loop needs are not subprojects but dependencies. The LocalNet shi
 dependency pinned in `canton-create/scaffold/localnet/`. `pnpm dev:<example>` scaffolds its config into
 the gitignored `.canton-localnet/` and drives it there. The wallet ships from
 [`canton-network/wallet`](https://github.com/canton-network/wallet) as
-`@canton-network/wallet-gateway-remote` and installs from npm as a root dev dependency.
+`@canton-network/wallet-gateway-remote`, a dev dependency pinned in `canton-create/scaffold/localnet/` too.
 `pnpm dev:<example>` runs it through `pnpm run wallet-gateway`, on the example's
 `WALLET_GATEWAY_PORT`, 3030 by default.
 
@@ -726,11 +726,13 @@ The `create-issue` skill at `.claude/skills/create-issue/` applies these labels 
   got no install and kept both Amulets. The bootstrap operator is exempt: it holds no Amulets and
   only signs the factory.
 - **The repo commits `canton-create/scaffold/localnet/wallet-gateway.config.json`, unlike the
-  LocalNet's config.** It is ours rather
-  than a tool's template, and it is three dozen lines. The LocalNet values in it are the published
-  unsafe ones (`unsafe` as the signing secret, `https://canton.network.global` as the audience). Its
-  two SQLite stores land in the gitignored `.wallet-gateway/`. The `wallet-gateway` script creates
-  that folder, because better-sqlite3 refuses a database in a directory that does not exist.
+  LocalNet's config.** No tool generates it from a template. The gateway writes its `idps` and
+  `networks` to its store on every start, so an edit there takes effect on the next start. The
+  LocalNet values in it are the published unsafe ones (`unsafe` as the signing secret,
+  `https://canton.network.global` as the audience), so expect the gateway's startup warning about
+  each inline `clientSecret`. Its two SQLite stores land in the gitignored `.wallet-gateway/`. The
+  `wallet-gateway` script creates that folder, because better-sqlite3 refuses a database in a
+  directory that does not exist.
 - **A `ledgerApi` route names its path segments as a template, with the values in `path`.**
   `/v2/users/{user-id}/rights` plus `path: { 'user-id': id }`, never `/v2/users/${id}/rights`. The
   gateway lets a resource through only when it matches the ledger API's own route list. An

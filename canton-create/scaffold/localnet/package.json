@@ -10,6 +10,6 @@
   },
   "devDependencies": {
     "@bootnodedev/canton-barebones": "0.8.0",
-    "@canton-network/wallet-gateway-remote": "1.13.0"
+    "@canton-network/wallet-gateway-remote": "1.16.0"
   }
 }
