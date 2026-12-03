@@ -2,7 +2,7 @@ name: walletless
 
 services:
   postgres:
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     environment:
       POSTGRES_USER: walletless
       POSTGRES_PASSWORD: walletless
