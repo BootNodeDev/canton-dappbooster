@@ -146,7 +146,7 @@ Two things the loop needs are not subprojects but dependencies. The LocalNet shi
 dependency pinned in `canton-create/scaffold/localnet/`. `pnpm dev:<example>` scaffolds its config into
 the gitignored `.canton-localnet/` and drives it there. The wallet ships from
 [`canton-network/wallet`](https://github.com/canton-network/wallet) as
-`@canton-network/wallet-gateway-remote`, a dev dependency pinned in the same folder.
+`@canton-network/wallet-gateway-remote`, a dev dependency pinned in `canton-create/scaffold/localnet/` too.
 `pnpm dev:<example>` runs it through `pnpm run wallet-gateway`, on the example's
 `WALLET_GATEWAY_PORT`, 3030 by default.
 
