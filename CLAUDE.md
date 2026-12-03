@@ -595,6 +595,26 @@ script. `--no-git-checks` is what lets it publish from that detached HEAD.
 draft for a person to publish. "Release" and "release a new version" do not mean publish. Only an
 explicit request to publish that draft does.
 
+**Rewrite the draft's notes before publishing it.** `--generate-notes` writes only the list of
+merged PRs. Before that list goes an account for someone who creates or upgrades a project, in the
+shape of [v0.8.0](https://github.com/BootNodeDev/canton-dappbooster/releases/tag/v0.8.0):
+
+1. one sentence naming the release's main changes
+2. a `##` section per area the release touches, such as new examples, the local network, the
+   libraries, requirements and docs
+3. a `###` heading per change, then a short paragraph on what the reader can do now, or what went
+   wrong before and what happens now. A caveat goes in a `> Note:` block
+4. after each change, its PR, plus the commit when one PR carries several changes:
+   `([#269]: [489a8aa2] keeps the ledger)` or `([03001a89], in [#260])`
+5. `## Get <version>`: the command for a new project, then the `pnpm up --latest` line that moves a
+   project on the previous version, and what that line leaves alone
+6. the generated `## What's Changed` list and `Full Changelog` line, as `gh` wrote them
+7. the link definitions: PRs first, then commits, each labelled with eight characters of its hash
+   and linked by the full one
+
+Dependency bumps, tests and CI get no section unless a project sees the change.
+`gh release edit v0.4.0 --notes-file <file>` replaces the draft's notes.
+
 **Publishing authenticates to npm through OIDC trusted publishing, so there is no token and no repo
 secret.** Each published package has a trusted publisher on npmjs.com naming this repo and the
 workflow file. The job proves it is that workflow with a short-lived OIDC token. `id-token: write`
