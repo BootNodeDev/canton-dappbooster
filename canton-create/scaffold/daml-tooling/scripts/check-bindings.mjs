@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 //
-// fails when the Daml sources changed after the bindings were generated, or when there are none
+// fails when the Daml sources or a DAR in daml/dars/ changed after the bindings were generated, or when there are none
 import fs from 'node:fs'
-import { STAMP, sourcesHash } from './generate-bindings.mjs'
+import { APP_DIR, STAMP, sourcesHash } from './generate-bindings.mjs'
 
 const fail = (message) => {
   console.error(`check-bindings: ${message} Run generate-bindings.`)
@@ -13,6 +13,6 @@ if (!fs.existsSync(STAMP)) {
   fail('no bindings in daml.js/.')
 }
 
-if (fs.readFileSync(STAMP, 'utf8').trim() !== sourcesHash()) {
-  fail('the Daml sources changed after the bindings were generated.')
+if (fs.readFileSync(STAMP, 'utf8').trim() !== sourcesHash(APP_DIR)) {
+  fail('the Daml sources or a DAR in daml/dars/ changed after the bindings were generated.')
 }

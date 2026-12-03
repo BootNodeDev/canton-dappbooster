@@ -1,34 +1,48 @@
 #!/usr/bin/env node
 //
-// builds daml/, then generates its TypeScript bindings into daml.js/
+// generates TypeScript bindings into daml.js/ from the DAR daml/ builds and every DAR in daml/dars/
 import { spawnSync } from 'node:child_process'
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { withoutPackageContext } from './build-dar.mjs'
+import { DPM_INSTALL_DOCS, withoutPackageContext } from './build-dar.mjs'
 
 // CANTON_APP_DIR points the script at another app
-const APP_DIR = path.resolve(process.env.CANTON_APP_DIR ?? path.join(import.meta.dirname, '..'))
+export const APP_DIR = path.resolve(
+  process.env.CANTON_APP_DIR ?? path.join(import.meta.dirname, '..'),
+)
 const DAML_DIR = path.join(APP_DIR, 'daml')
 const BINDINGS_DIR = path.join(APP_DIR, 'daml.js')
 export const STAMP = path.join(BINDINGS_DIR, '.sources-hash')
 
-const sources = (damlDir) =>
-  fs
-    .readdirSync(damlDir, { recursive: true })
-    // .daml/ is dpm's build output
-    .filter((file) => file.split(path.sep)[0] !== '.daml')
-    .filter((file) => file === 'daml.yaml' || file.endsWith('.daml'))
-    .sort()
+const hasModel = (appDir) => fs.existsSync(path.join(appDir, 'daml/daml.yaml'))
 
-export const sourcesHash = (damlDir = DAML_DIR) =>
+const modelSources = (appDir) =>
+  hasModel(appDir)
+    ? fs
+        .readdirSync(path.join(appDir, 'daml'), { recursive: true })
+        // .daml/ is dpm's build output
+        .filter((file) => file.split(path.sep)[0] !== '.daml')
+        .filter((file) => file === 'daml.yaml' || file.endsWith('.daml'))
+        .map((file) => path.join('daml', file))
+        .sort()
+    : []
+
+const prebuiltDars = (appDir) =>
+  fs.existsSync(path.join(appDir, 'daml/dars'))
+    ? fs
+        .readdirSync(path.join(appDir, 'daml/dars'))
+        .filter((file) => file.endsWith('.dar'))
+        .map((file) => path.join('daml/dars', file))
+        .sort()
+    : []
+
+export const sourcesHash = (appDir) =>
   crypto.hash(
     'sha256',
-    sources(damlDir)
-      .map(
-        (file) => `${crypto.hash('sha256', fs.readFileSync(path.join(damlDir, file)))} ${file}\n`,
-      )
+    [...modelSources(appDir), ...prebuiltDars(appDir)]
+      .map((file) => `${crypto.hash('sha256', fs.readFileSync(path.join(appDir, file)))} ${file}\n`)
       .join(''),
   )
 
@@ -38,10 +52,7 @@ export const darName = (damlYaml) => {
   return `${field('name')}-${field('version')}.dar`
 }
 
-const main = () => {
-  // before the build, so an edit during it counts as a change
-  const hash = sourcesHash()
-
+const buildModel = () => {
   const built = ['fetch-daml-deps.mjs', 'build-dar.mjs'].every(
     (script) =>
       spawnSync(process.execPath, [path.join(import.meta.dirname, script)], { stdio: 'inherit' })
@@ -53,18 +64,33 @@ const main = () => {
     process.exit(1)
   }
 
-  const dar = path.join(
+  return path.join(
     DAML_DIR,
     '.daml/dist',
     darName(fs.readFileSync(path.join(DAML_DIR, 'daml.yaml'), 'utf8')),
   )
+}
+
+const main = () => {
+  const model = hasModel(APP_DIR)
+  const prebuilt = prebuiltDars(APP_DIR).map((file) => path.join(APP_DIR, file))
+
+  if (!model && prebuilt.length === 0) {
+    console.error('generate-bindings: no daml/daml.yaml and no DAR in daml/dars/ to generate from.')
+    process.exit(1)
+  }
+
+  // before the build, so an edit during it counts as a change
+  const hash = sourcesHash(APP_DIR)
+
+  const dars = model ? [buildModel(), ...prebuilt] : prebuilt
 
   // A fresh folder, so a failed run leaves daml.js/ as it was and a good one leaves no old package
   const generated = fs.mkdtempSync(path.join(os.tmpdir(), 'generate-bindings-'))
 
   // From daml/, dpm picks the SDK daml.yaml pins, as for the build
-  const codegen = spawnSync('dpm', ['codegen-js', dar, '-o', generated], {
-    cwd: DAML_DIR,
+  const codegen = spawnSync('dpm', ['codegen-js', ...dars, '-o', generated], {
+    cwd: model ? DAML_DIR : APP_DIR,
     stdio: 'inherit',
     env: withoutPackageContext(process.env),
   })
@@ -72,7 +98,11 @@ const main = () => {
   if (codegen.status !== 0) {
     fs.rmSync(generated, { recursive: true, force: true })
 
-    console.error('generate-bindings: dpm codegen-js failed.')
+    const reason =
+      codegen.error?.code === 'ENOENT'
+        ? `dpm not found on PATH. Install it: ${DPM_INSTALL_DOCS}`
+        : 'dpm codegen-js failed.'
+    console.error(`generate-bindings: ${reason}`)
     process.exit(1)
   }
 

@@ -16,7 +16,7 @@ const checkBindings = ({ generated = true, editedSince = false } = {}) => {
 
     if (generated) {
       fs.mkdirSync(path.join(work, 'daml.js'))
-      fs.writeFileSync(path.join(work, 'daml.js/.sources-hash'), `${sourcesHash(damlDir)}\n`)
+      fs.writeFileSync(path.join(work, 'daml.js/.sources-hash'), `${sourcesHash(work)}\n`)
     }
 
     if (editedSince) {
@@ -47,7 +47,7 @@ describe('checking the bindings', () => {
     assert.equal(status, 1)
     assert.match(
       stderr,
-      /the Daml sources changed after the bindings were generated\. Run generate-bindings\./,
+      /the Daml sources or a DAR in daml\/dars\/ changed after the bindings were generated\. Run generate-bindings\./,
     )
   })
 
