@@ -23,7 +23,7 @@ pnpm add @bootnodedev/canton-dappbooster @bootnodedev/canton-connect @canton-net
 It needs React 19.
 
 > [!IMPORTANT]
-> An app that also uses [Ark UI](https://ark-ui.com) or [Zag](https://zagjs.com) has to stay on Zag 1.47.0, which is `@ark-ui/react` 5.40.0. This package pins that version, and two Zag versions on one page freeze `<TokenInput>`'s token dialog when it opens inside another dialog.
+> An app that also uses [Ark UI](https://ark-ui.com) or [Zag](https://zagjs.com) has to stay on Zag 1.49.0, which is `@ark-ui/react` 5.40.1. This package pins that version, and two Zag versions on one page freeze `<TokenInput>`'s token dialog when it opens inside another dialog.
 
 ## Styling: components carry none
 
