@@ -5,7 +5,7 @@
 `@bootnodedev/canton-example-token-vault` is a token vault dApp. You deposit `USDX`, a [canton-token-forge](https://github.com/BootNodeDev/canton-token-forge) token, and get `VSH` vault shares one for one. You return shares and get `USDX` back. Every read and write goes through your CIP-0103 wallet, and every write acts as your own party.
 
 > [!NOTE]
-> This app builds no contract. Its two Daml packages, the vault and the canton-token-forge token, are prebuilt DARs in `vendor/`, so it needs no Daml toolchain. [`architecture.md`](https://github.com/BootNodeDev/canton-dappbooster/blob/main/example-dapps/token-vault/architecture.md#the-committed-dars) records each one.
+> This app builds no contract. Its two Daml packages, the vault and the canton-token-forge token, are prebuilt DARs in `daml/dars/`, so it needs no Daml toolchain. [`architecture.md`](https://github.com/BootNodeDev/canton-dappbooster/blob/main/example-dapps/token-vault/architecture.md#the-committed-dars) records each one.
 
 ## Run the app
 

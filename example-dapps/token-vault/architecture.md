@@ -27,11 +27,11 @@ browser and the operator.
 | `src/components/` | The shell from token-vesting, renamed to Canton Vault. It holds the top bar with its account menu and its mobile menu, the footer, the toaster, and the parts more than one place renders. The account menu's Tap item is the faucet. |
 | `src/pages/Vault/` | The one page. `index.tsx` composes the balances, the proposal form (one panel that switches between a deposit and a withdraw), the queue with each request's stage, the ledger facts and the connect prompt; its siblings are what only it renders. |
 | `scripts/` | `bootstrap-vault.mjs` and `vault-operator.mjs`, the JSON Ledger API client both share in `ledger-api.mjs`, the operator's decisions in `vault-decisions.mjs`, and `operator.sh`, which `stack:up` and `stack:down` run. |
-| `vendor/` | The two DARs. Nothing here compiles them. |
+| `daml/dars/` | The two DARs. Nothing here compiles them. |
 
 ## The committed DARs
 
-`vendor/` holds the app's two Daml packages as binaries, so running it needs no `dpm`. The bootstrap
+`daml/dars/` holds the app's two Daml packages as binaries, so running it needs no `dpm`. The bootstrap
 uploads both, the forge first so a failed upload names the token registry; the vault does not
 depend on it.
 

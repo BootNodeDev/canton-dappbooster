@@ -6,7 +6,7 @@
 // The one file it writes is .env.registry, the token registry's settings. The dApp finds the
 // operator and its factory by reading them back off the ledger, so it can already see this run.
 //
-// Run with the local stack up. It uploads the vendored DARs itself, so no deploy step comes first.
+// Run with the local stack up. It uploads the prebuilt DARs itself, so no deploy step comes first.
 
 import { readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -93,15 +93,15 @@ const ledger = async (requestMethod, resource, body, query) => {
 }
 
 // canton-token-forge first: vesting data-depends on it.
-const VENDORED_DARS = ['canton-token-forge.dar', 'vesting.dar']
+const PREBUILT_DARS = ['canton-token-forge.dar', 'vesting.dar']
 
 // A participant that already has the package answers 409, so a re-run uploads nothing new.
 const uploadDars = async () => {
-  for (const dar of VENDORED_DARS) {
+  for (const dar of PREBUILT_DARS) {
     const response = await fetch(`${JSON_API_URL}/v2/packages`, {
       method: 'POST',
       headers: { authorization: bearer(), 'content-type': 'application/octet-stream' },
-      body: readFileSync(path.join(import.meta.dirname, '..', 'vendor', dar)),
+      body: readFileSync(path.join(import.meta.dirname, '..', 'daml/dars', dar)),
     })
     if (!response.ok && response.status !== 409) {
       const text = await response.text()
@@ -345,7 +345,7 @@ const main = async () => {
     console.warn('           only after `canton-barebones reset`.')
   }
 
-  // Preflight before the admin exists, so an undeployed vendor/canton-token-forge.dar fails
+  // Preflight before the admin exists, so an undeployed daml/dars/canton-token-forge.dar fails
   // with PACKAGE_NAMES_NOT_FOUND rather than a raw create error and a stray party.
   await resolvePackage(operator, TOKEN_FORGE_PACKAGE)
 
