@@ -109,8 +109,13 @@ exactly the case the attribute exists for.
 - **Hoist only entries of equal specificity.** `:is()` takes the specificity of its most specific
   argument and hands it to every branch, so one `.cnc-token-input__token[data-interactive]` in the
   list silently raises the six plain classes beside it from `(0,2,0)` to `(0,3,0)` and they start
-  beating overrides written against them. An attribute-carrying entry stays written out on its own
-  line beside the `:is()`, which is why the `:focus-visible` rule has two selectors.
+  beating overrides written against them. An attribute-carrying entry gets a rule of its own, which
+  is why the token part's `:focus-visible` sits outside the focus rings' `:is()`.
+- **A part's rules run from the lowest specificity to the highest.** Biome's
+  `noDescendingSpecificity` fails `pnpm lint` otherwise. That puts `:disabled` before
+  `:hover:not(:disabled)`, and the shared focus rings at the end of the layer, after every part they
+  ring. The token part's ring sits between its `:disabled` and its `:hover:not(:disabled)`, because
+  after that `(0,4,0)` rule it would fail the check too.
 - **Never nest with `&`,** however much repetition it would spare. `pnpm check:anatomy` harvests
   class names by regex over each rule's own selector text, so a nested `&:disabled` contributes no
   class and reports at the block head instead of the rule. Flat selectors are also what keeps

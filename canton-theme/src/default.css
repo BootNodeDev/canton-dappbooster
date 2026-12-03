@@ -15,27 +15,6 @@
       color var(--cnc-duration) ease;
   }
 
-  :is(
-    .cnc-disconnect-button,
-    .cnc-connect-button,
-    .cnc-cancel-button,
-    .cnc-identifier__copy,
-    .cnc-explorer-link,
-    .cnc-token-input__max,
-    .cnc-token-select-dialog__close
-  ):focus-visible,
-  .cnc-token-input__token[data-interactive]:focus-visible {
-    outline: 2px solid var(--cnc-accent);
-    outline-offset: 2px;
-  }
-
-  .cnc-party-id-input:focus-visible,
-  .cnc-token-select-dialog__favorite:focus-visible,
-  .cnc-token-select-dialog__search-field:focus-within {
-    outline: 2px solid var(--cnc-accent);
-    outline-offset: 1px;
-  }
-
   :is(.cnc-party-id-input, .cnc-token-input__field)::placeholder {
     color: var(--cnc-text-muted);
     opacity: 0.7;
@@ -70,6 +49,12 @@
     white-space: nowrap;
   }
 
+  .cnc-identifier__copy,
+  .cnc-identifier__link {
+    flex-shrink: 0;
+    font-size: 0.875em;
+  }
+
   .cnc-identifier__copy {
     color: var(--cnc-text-muted);
     display: inline-grid;
@@ -87,12 +72,6 @@
 
   .cnc-identifier__copy[data-state="error"] {
     color: var(--cnc-danger);
-  }
-
-  .cnc-identifier__copy,
-  .cnc-identifier__link {
-    flex-shrink: 0;
-    font-size: 0.875em;
   }
 
   /* Explorer link */
@@ -188,12 +167,17 @@
     transition: color var(--cnc-duration) ease;
   }
 
-  .cnc-token-input__token[data-interactive]:hover:not(:disabled) {
-    color: var(--cnc-accent);
-  }
-
   .cnc-token-input__token[data-interactive]:disabled {
     cursor: not-allowed;
+  }
+
+  .cnc-token-input__token[data-interactive]:focus-visible {
+    outline: 2px solid var(--cnc-accent);
+    outline-offset: 2px;
+  }
+
+  .cnc-token-input__token[data-interactive]:hover:not(:disabled) {
+    color: var(--cnc-accent);
   }
 
   .cnc-token-input__meta {
@@ -227,13 +211,13 @@
     padding: calc(var(--cnc-space-xs) / 2) var(--cnc-space-sm);
   }
 
-  .cnc-token-input__max:hover:not(:disabled) {
-    color: var(--cnc-accent-hover);
-  }
-
   .cnc-token-input__max:disabled {
     cursor: not-allowed;
     opacity: 0.5;
+  }
+
+  .cnc-token-input__max:hover:not(:disabled) {
+    color: var(--cnc-accent-hover);
   }
 
   .cnc-token-input[data-disabled] {
@@ -605,5 +589,26 @@
     .cnc-cancel-button__spinner {
       animation: none;
     }
+  }
+
+  /* Focus rings */
+  :is(
+    .cnc-disconnect-button,
+    .cnc-connect-button,
+    .cnc-cancel-button,
+    .cnc-identifier__copy,
+    .cnc-explorer-link,
+    .cnc-token-input__max,
+    .cnc-token-select-dialog__close
+  ):focus-visible {
+    outline: 2px solid var(--cnc-accent);
+    outline-offset: 2px;
+  }
+
+  .cnc-party-id-input:focus-visible,
+  .cnc-token-select-dialog__favorite:focus-visible,
+  .cnc-token-select-dialog__search-field:focus-within {
+    outline: 2px solid var(--cnc-accent);
+    outline-offset: 1px;
   }
 }
