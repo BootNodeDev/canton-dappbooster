@@ -32,11 +32,7 @@ const TOTAL_DIGITS = 38
  * @category Utilities
  */
 export type TokenAmountError =
-  | 'not-a-number'
-  | 'too-many-decimals'
-  | 'too-large'
-  | 'above-max'
-  | 'invalid-max'
+  'not-a-number' | 'too-many-decimals' | 'too-large' | 'above-max' | 'invalid-max'
 
 // Unsigned, no exponent: a token amount is neither negative nor scientific. A trailing dot passes,
 // because it is a value mid-typing rather than a broken one.
