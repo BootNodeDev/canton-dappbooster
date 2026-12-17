@@ -39,6 +39,8 @@ export default defineConfig(({ mode }) => {
           test: {
             name: 'server',
             environment: 'node',
+            // The first hook boots PGlite, which takes 13 to 15 s under a full root `pnpm test`.
+            hookTimeout: 30_000,
             include: ['server/**/*.test.ts', 'scripts/**/*.test.mjs'],
           },
         },
