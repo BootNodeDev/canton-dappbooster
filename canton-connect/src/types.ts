@@ -44,11 +44,7 @@ export type DappSdkMethods = Pick<
  * @category Types
  */
 export type ConnectionStatus =
-  | 'idle'
-  | 'connecting'
-  | 'connected'
-  | 'disconnecting'
-  | 'disconnected'
+  'idle' | 'connecting' | 'connected' | 'disconnecting' | 'disconnected'
 
 /**
  * Canton's terms: a local party lives under the hosting participant's namespace and the participant
