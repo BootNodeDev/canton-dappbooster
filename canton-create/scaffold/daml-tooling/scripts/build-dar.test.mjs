@@ -79,6 +79,26 @@ describe('the build', () => {
   })
 })
 
+describe('an app with no model', () => {
+  it('stops and names the missing daml/daml.yaml', () => {
+    const app = fs.mkdtempSync(path.join(os.tmpdir(), 'build-dar-'))
+    try {
+      const run = spawnSync(process.execPath, [path.join(import.meta.dirname, 'build-dar.mjs')], {
+        env: { ...process.env, CANTON_APP_DIR: app },
+        encoding: 'utf8',
+      })
+
+      assert.equal(run.status, 1)
+      assert.equal(
+        run.stderr,
+        'build-dar: no daml/daml.yaml, so this app has no Daml model to build.\n',
+      )
+    } finally {
+      fs.rmSync(app, { recursive: true, force: true })
+    }
+  })
+})
+
 describe('a failed build', () => {
   it('names the exit code dpm returned', () => {
     const { status, stderr } = buildWithFakeDpm({ onBuild: 'exit 3' })

@@ -35,6 +35,10 @@ const fail = (...lines) => {
 }
 
 const main = () => {
+  if (!fs.existsSync(path.join(DAML_DIR, 'daml.yaml'))) {
+    fail('no daml/daml.yaml, so this app has no Daml model to build.')
+  }
+
   const build = spawnSync('dpm', ['build'], {
     cwd: DAML_DIR,
     stdio: 'inherit',

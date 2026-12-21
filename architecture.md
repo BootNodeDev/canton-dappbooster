@@ -143,8 +143,8 @@ that secret and nothing else.
 so a run by hand sets it: `CANTON_APP_DIR=$PWD/example-dapps/<example> pnpm run mint-token`.
 `deploy-dar` uploads the DAR named on its command line but reads that example's `.env`. Each `dev:<example>` script sets
 `CANTON_APP_DIR`, so the `build-dar` and `deploy-dar` that `dev-stack.sh` runs build and upload that
-example's own contract. The token examples have no `build-dar` or `deploy-dar`: their DARs are
-prebuilt and their `bootstrap` uploads them.
+example's own contract. For the token examples it runs neither: their DARs are prebuilt and their
+`bootstrap` uploads them.
 
 | Command | What it does |
 | --- | --- |

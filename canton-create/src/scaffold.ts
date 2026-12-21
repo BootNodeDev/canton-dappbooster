@@ -68,9 +68,6 @@ const applyFragment = (fragmentDir: string, targetDir: string): string[] =>
     throw new ScaffoldConflictError(`a layer rewrites a file an earlier one wrote: ${target}`)
   })
 
-export const hasContract = (dir: string): boolean =>
-  fs.existsSync(path.join(dir, 'daml', 'daml.yaml'))
-
 export interface ScaffoldOptions {
   projectName: string
   targetDir: string
@@ -79,7 +76,7 @@ export interface ScaffoldOptions {
   localnet: boolean
 }
 
-/** The app (the starter or an example), then the DAML tooling when it has a contract, then the local network. */
+/** The app (the starter or an example), then the DAML tooling, then the local network. */
 export const scaffold = ({
   projectName,
   targetDir,
@@ -92,10 +89,7 @@ export const scaffold = ({
   if (!fs.existsSync(manifestPath)) {
     throw new Error(`the app has no package.json: ${appDir}`)
   }
-  const layers = [
-    ...(hasContract(targetDir) ? ['daml-tooling'] : []),
-    ...(localnet ? ['localnet'] : []),
-  ]
+  const layers = localnet ? ['daml-tooling', 'localnet'] : ['daml-tooling']
   const added = layers.flatMap((layer) => applyFragment(path.join(scaffoldDir, layer), targetDir))
   writeJson(manifestPath, finalizeManifest(readJson(manifestPath), projectName))
   return [...written, ...added]
