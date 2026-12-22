@@ -738,7 +738,8 @@ The `create-issue` skill at `.claude/skills/create-issue/` applies these labels 
 - Do not skip tests or linting to make a build pass.
 - Do not bypass the Husky hooks (`--no-verify`) unless the user explicitly asks.
 - **Create a party the dApp acts as with the gateway's `wallet-kernel` signing provider, never
-  `participant`.** The validator installs a `WalletAppInstall` for a participant-hosted party, and
+  `participant`.** The gateway lists them as "Wallet Gateway (development only)" and "Participant
+  Node". The validator installs a `WalletAppInstall` for a participant-hosted party, and
   its automation then merges that party's Amulets, archiving the one a grant pledges. The proposal
   keeps a dead `amuletCids`, and `AmuletVestingProposal_Accept` fails with `Rejected transaction is
   referring to inactive contracts`. Measured on a LocalNet: a transaction with no `commandId`

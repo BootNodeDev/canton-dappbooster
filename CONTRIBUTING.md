@@ -37,8 +37,8 @@ pnpm dev:amulet-vesting reset  # stop everything and drop the ledger and the gat
 
 The dApp runs on http://localhost:3012 and Wallet Gateway on http://localhost:3030.
 
-Connect through Wallet Gateway with `unsafe` as the client secret. Use `wallet-kernel` as the
-signing provider when creating parties.
+Connect through Wallet Gateway with `unsafe` as the client secret. When creating parties, pick
+**Wallet Gateway (development only)** as the signing provider.
 
 To rebuild and redeploy the contract alone:
 
