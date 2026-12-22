@@ -1,7 +1,7 @@
 {
   "name": "cn-dappbooster",
   "private": true,
-  "version": "0.9.0",
+  "version": "0.10.0",
   "type": "module",
   "packageManager": "pnpm@12.30.1",
   "engines": {
