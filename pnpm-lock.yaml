@@ -333,8 +333,8 @@ importers:
         specifier: 0.9.0
         version: 0.9.0
       '@canton-network/wallet-gateway-remote':
-        specifier: 1.16.0
-        version: 1.16.0(@popperjs/core@2.11.8)(@types/node@24.19.5)(@types/react@19.3.4)(debug@4.4.3(supports-color@10.2.2))(decimal.js@10.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)
+        specifier: 1.18.0
+        version: 1.18.0(@popperjs/core@2.11.8)(@types/node@24.19.5)(@types/react@19.3.4)(debug@4.4.3(supports-color@10.2.2))(decimal.js@10.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)
 
   canton-create/scaffold/starter:
     dependencies:
@@ -899,17 +899,17 @@ packages:
   '@canton-network/core-ledger-client-types@2.4.0':
     resolution: {integrity: sha512-EQ/sP1k+CVUDyQCR7I66z81lczzTbE9wht0UN7iqpX8odtYzHF9F4v9ygEfyYEUjBqW97mKofpSrN+6hlg37Yw==}
 
-  '@canton-network/core-ledger-client-types@2.6.0':
-    resolution: {integrity: sha512-82GOLtIZ2cdejew/Uocql/2h7iCdIRgzGHQA/lVosPTRX/zG6mJ4yBckgMDfaCFJm+ppEeBr/t6lM5T+kkOz8g==}
+  '@canton-network/core-ledger-client-types@2.8.0':
+    resolution: {integrity: sha512-JBYGQT08GsIgu3J2UoD1vccJ1AC9/AjmMobTxF18BKgaiyBR4JKn83MN/DoLGr9E382ZPlKvIcDZtAXLrdZZXw==}
 
-  '@canton-network/core-ledger-client@2.6.0':
-    resolution: {integrity: sha512-g1MlEyLwYVEXRkgEAGZUwvvkuBwMCYdpxPJBgBmuoHN/Guagk4rXn0d8blaecDcXID6QuZnXEF3JORYgrirqVA==}
+  '@canton-network/core-ledger-client@2.9.0':
+    resolution: {integrity: sha512-TG0SuqTWgTFkhwQe8HTGLBJowQskvJnevelCNPsCICYZJ+MMIIcvYNpYltzcAfBd52CKK2Oay0annmBYofUbyA==}
 
   '@canton-network/core-ledger-proto@1.17.0':
     resolution: {integrity: sha512-vViAfc5YKaaf4kyabJi9i5TbU5/mBOeGAL5kY93JoEp4rEwUtc4NpFxdrOnvxcAvvTCwgC4KTgjFxXd6a+7Igw==}
 
-  '@canton-network/core-ledger-proto@1.19.0':
-    resolution: {integrity: sha512-EZXzk+RLbyv/b+8dGJ8wrHUogKP2NraRSY442WUV3NumcnmDCK2v2uXs/cL9Cyvm1Ot5Honkwotl8qJ07If8xA==}
+  '@canton-network/core-ledger-proto@1.21.0':
+    resolution: {integrity: sha512-FrqCBDU8YEZ6V+7eXhgmIJwiWzUxZu3e8oHr5uEI6HsKe8D6l0ZptNgOigyyXgYxpXU+/qDZPfPhMK5zxVv6Gw==}
 
   '@canton-network/core-provider-dapp@1.18.0':
     resolution: {integrity: sha512-OPLm84PxWA7DBxtZZOUtBU6onY+YIq+ETQQKbZPkQ69+BJO0bE/KNaxLVGZohrUbyfgIN11ejtGD9HRfmOgj/g==}
@@ -917,44 +917,47 @@ packages:
   '@canton-network/core-rpc-errors@1.17.0':
     resolution: {integrity: sha512-rYbVN+shsw9SY4XZLonI+TNqc5I2j6VHosolH+nW+oNCEL61YqvjNEdvZWUOtyJRxYP/mObwxnvqJh2XE5Gz3A==}
 
-  '@canton-network/core-rpc-errors@1.19.0':
-    resolution: {integrity: sha512-oKGvxzGG0KyHRlboTZ7wDjpfRi3VsWeV/C9sao6xyQWvMH3swwW3QwWJq+ngiSzygsiuzwqMF6BoRL5YdYdPzQ==}
+  '@canton-network/core-rpc-errors@1.21.0':
+    resolution: {integrity: sha512-mzCsy3vzSRKNcnC9zl5BDXLmdgYkexrINvoGlG96BjMjJXsR+4BxtvjV/g0HaEWvpKP9yNkYbbn5XC0uaJT+VQ==}
 
   '@canton-network/core-rpc-transport@1.18.0':
     resolution: {integrity: sha512-w8jyChOdlnVf8O/ufyIWpO78jU0XdtdE51CG9uyd+x8p/R3p6PlkT2N/nOWUOBnebJEJhhaZ+hlzuK8GBiogHQ==}
 
-  '@canton-network/core-rpc-transport@1.20.0':
-    resolution: {integrity: sha512-pj5EirDagY0J7mgLxyrMvxRnsVTu5Q6zHM/JO3qxLOEy8Gcj91wGKs84ag8WG2jJ2jvkjSoVg0gej1hS9IYzeA==}
+  '@canton-network/core-rpc-transport@1.23.0':
+    resolution: {integrity: sha512-cIEDnErkirYGSGxqMTzuxbiU/1fKZRyOE2jd8OkvKX57c0TwYC9GEMPbsqtefw7APiXTrYlUEsXWCPp2w6M2HA==}
 
-  '@canton-network/core-signing-bitgo@1.10.0':
-    resolution: {integrity: sha512-/ePUKJLgldhC4ajI2Wgu976VV3yJXE2eXNQYrACjgkwXbXksVPOlCJjTBlFRxscP+n+kyHWC07oZck8OBHmcgA==}
+  '@canton-network/core-signing-bitgo@1.12.0':
+    resolution: {integrity: sha512-ixF9eHgwVDLCg34YInS4c7ajv8kg+KDxsRsrsLBfJWT7sReeFoKA5IwZNz5ATAhci4m+YdUzNt1MoteQPhMkVQ==}
 
-  '@canton-network/core-signing-blockdaemon@1.20.0':
-    resolution: {integrity: sha512-75tIE/vuUTSRR8Rd5xMnBCsLvmEgaFQ58WPIuicVAA1U9zhv2g4tgoILc10pxvN4VsKWuiMW1ESXNXwSjTgQag==}
+  '@canton-network/core-signing-blockdaemon@1.22.0':
+    resolution: {integrity: sha512-/DoryXCEQH82ujJeZWQ7OVsCjFyfEvFZ/ctzLuZAc53Y6te7ry9J4t8i/82UZQq+fN3221hpREDfi2GfGj6Sog==}
 
-  '@canton-network/core-signing-dfns@0.14.7':
-    resolution: {integrity: sha512-zWU4RMKPTNq+XUlORR57d+LaRg2JEmOLLzVKg2VK3ikJiOh9JB97XY4si889xoW1P1y0sNW/pddmEYCJrRy1zw==}
+  '@canton-network/core-signing-dfns@0.14.10':
+    resolution: {integrity: sha512-byE+DCDdacMVQOy4xJgEuSfYuzi6+cns+hz4oUTdHpbypwx+Ebntb3dbwZSDnsxKpcU4ehVflQ9eM77GE38PWg==}
 
-  '@canton-network/core-signing-dsrv@1.1.0':
-    resolution: {integrity: sha512-BOd2pYDjuIWSpdK5j5gIlaRMmLVpb7HW9T0Pt05dFMlBcdeNext8S7764cFFtuW0QDk3yBya3Xf0CpF1phuMuw==}
+  '@canton-network/core-signing-dsrv@1.3.0':
+    resolution: {integrity: sha512-gG1SdbiyUyCgoOh6LNRh6DjdAZka6DlS5bCL1elZMVEOUTell08EUHpCnwlrdIGAqOrLTVv/JH91CcchQSwtAw==}
 
-  '@canton-network/core-signing-fireblocks@1.20.0':
-    resolution: {integrity: sha512-KMh6eKfbif0dcev/u0Xy6t+rjz2lAracih6UZeeYFbqvrAMpctQ484NbNB2Py2oGvAOZfIJubZLkdSuFYkrcLw==}
+  '@canton-network/core-signing-fireblocks@1.22.0':
+    resolution: {integrity: sha512-IGfwd7g47v9J5u1Mupj1NvM++WyPFBaPK8+uhiLgzxmOEu5k4D8T/ZLWC+b3xH6SLrU3y83vPMaYKSNyOKrMCQ==}
 
-  '@canton-network/core-signing-internal@2.6.0':
-    resolution: {integrity: sha512-wSUajhabEUeNOesvViZocL+I86/dP7qj19mqi/qz7TihhEf1QhmTUT6U3tRpZDCvEKp/aWUlHdYk5wtJCyCy0w==}
+  '@canton-network/core-signing-internal@2.9.0':
+    resolution: {integrity: sha512-bMfVMgNQ9GLq22y1Y2UOLI7GHUOVMPlBt1gAHiCGO5DlHBaQKDnyhJLFLsGs9Hcf8GD4f/TgnSyvFLUgCqysyQ==}
 
-  '@canton-network/core-signing-lib@1.20.0':
-    resolution: {integrity: sha512-/tQAL7oYzfucbxVxzC5V55/0F4qpyPt9ILBTpxCrmia7lqKGVMP1h2iylkEKr2OKpGkKBk9iBcktBBMuHGGdlw==}
+  '@canton-network/core-signing-lib@1.22.0':
+    resolution: {integrity: sha512-6D0fGxq0ntEuJe94P5mkXbsY32lt4DiKMxDSJYadc4bSKV6yscwtoKNhqsMp3hJUovtVu8U8lbVidpEQX6Nduw==}
 
-  '@canton-network/core-signing-participant@1.20.0':
-    resolution: {integrity: sha512-RelmgE6ztqP4+ukYZg/okUpPlWKgYvdv8cWu4zBKiCCO935x5RaTs/ZOIoohrPEIZbtIrHILpjT1k5iFn6r5Cw==}
+  '@canton-network/core-signing-participant@1.22.0':
+    resolution: {integrity: sha512-xOfICxJBXAxdjHcg8zAOpC2hD3UHY66khb8SnpgSLgNWPEyht+i1vTL/RauyZa/+wvjY4NFPZzgjdMFWpeQfyA==}
 
-  '@canton-network/core-signing-securosys@0.5.7':
-    resolution: {integrity: sha512-Otvn/VVTECQeo/fA/qBdxoidGY0GbbR9GMBybvh96TV6RAwj5vbVcyYPk4SRqP/Lhh8MWLRm7pDdXfy0mbyS4Q==}
+  '@canton-network/core-signing-scheme@1.2.0':
+    resolution: {integrity: sha512-3eBTfN10/tSnROwSFvC2E0gU4+otzBr/Vs+/Hu1f1zQk5kDfRIE+2txUR/0EtgibD+z4Puqi2f1ZsJ1Fp2yEkQ==}
 
-  '@canton-network/core-signing-store-sql@2.6.0':
-    resolution: {integrity: sha512-37DOHya4QDI/8KZS4axJ210nznpTyydAioTT/UxQ7GMa1b5kmIWsrM+rM/9iSIeFtNZV6PzxkQnukuAviDK7Aw==}
+  '@canton-network/core-signing-securosys@0.5.10':
+    resolution: {integrity: sha512-ix104GolKXKc2tjwceWcLGd3aD3HMJPfDH8N/dWvODYO0O6pQcPwOETfMMaVLHZUvuJXZYlOsRdul7scrMJr6Q==}
+
+  '@canton-network/core-signing-store-sql@2.9.0':
+    resolution: {integrity: sha512-mPcAgU6eu1o4rgT14nnrZe+P283Fw1nbWIPQWEJYYU0sRdSGOuHQTIT4Iq82G/0VH2g5x+e0wZeaKNFMb9UAxg==}
 
   '@canton-network/core-splice-provider@1.18.0':
     resolution: {integrity: sha512-XIFH5PUGWEPtooh47rnvUAqPFJXYRgUdYzD+/d1HZe+XYPoCZPDP1Ln9cy02Ot8graX3GYIXw475Ypplh8gauw==}
@@ -965,20 +968,20 @@ packages:
   '@canton-network/core-tx-visualizer@1.17.0':
     resolution: {integrity: sha512-dqVgjJCj9iEbj6YzEEDnmUCKXUWUj8AfTA806/0o3Jw+4rp1JBWfdSDKb2YPG70iP71Yf6d2MrHREAphl3LENQ==}
 
-  '@canton-network/core-tx-visualizer@2.0.0':
-    resolution: {integrity: sha512-O3WwoPhe6e2nhTbGALd3iR01djFTeEiTqvRMQ8AYnJtsGCNE2UXmFC2EAdapDGb7D+0EgjpSvQutlO7ZSmuzbw==}
+  '@canton-network/core-tx-visualizer@2.2.0':
+    resolution: {integrity: sha512-6U2nGLVxVTMabDvypNawdW5NtVp+Qk3SgbG5sraqK/F/yLO6O4+K+VIREgQ/1vURzouNc9Sm+bSe3HXvTrWsrw==}
 
   '@canton-network/core-types@2.4.0':
     resolution: {integrity: sha512-ySGUaAaEmLEdxRBf+IjoCLQIA4ASsda8fFIEtMmRN6J4V73Cj/MUPx2M7DV98sSKsyDEN9lus+L4V80o9tiLhw==}
 
-  '@canton-network/core-types@2.6.0':
-    resolution: {integrity: sha512-trIt9k/GWni4QFqTva/8ytR9fIpeas59M5lUwz81O52l4BIFMSynDQITVKvppstk+VSlYC0CuhQkzjtlpwq/zQ==}
+  '@canton-network/core-types@2.8.0':
+    resolution: {integrity: sha512-a3BUC/0FGivV0LKIHFPzYhZJWHcmm55iPzdA1aZa3HqUHcjvot4ROTnt52+jxbobsMaSxjL7ndXA2UEoX460Jw==}
 
   '@canton-network/core-wallet-auth@2.4.0':
     resolution: {integrity: sha512-esSqh+VFDvip+E2ZsHFO8jUiP3Tt55c2xjyTnxqfHyBC8EasXzHEYQyrb2VWfhYFmJtRd46GKzqv90eXHHZS/w==}
 
-  '@canton-network/core-wallet-auth@2.6.0':
-    resolution: {integrity: sha512-ZPzlWE1zZZE11GxRpJ3nPHGGm7irzU2W0ky/YcVvI5Vx9cWLBpaqAxkepa5zRNL6yqksISM6omKqIp6F8kod4Q==}
+  '@canton-network/core-wallet-auth@2.9.0':
+    resolution: {integrity: sha512-c+Zc1TuzG1OX9kXHUDg9zfMA7hVI60RLjjjK35AKyatRQxvWSOH61VziE1U1NPDBrXOsBX/3kjLwK68YeS69pQ==}
 
   '@canton-network/core-wallet-dapp-remote-rpc-client@1.18.0':
     resolution: {integrity: sha512-pokNv0rGPHuXDyfPSXQ7cGULp2efDA45MY2sj09S8Q674g8VIQmorTl+PM6KyugTesFyPoBINBjRYDR0S8nBKA==}
@@ -986,23 +989,23 @@ packages:
   '@canton-network/core-wallet-dapp-rpc-client@1.18.0':
     resolution: {integrity: sha512-cL6+CQblQclVJ72mbiA3YVng8ZFkVnScgok4CUgPChycDJ9cLpAzinIhogUT1NpNW3JRtH5bPkkiH6nh9D/crA==}
 
-  '@canton-network/core-wallet-dapp-rpc-client@1.20.0':
-    resolution: {integrity: sha512-hrWWsrrVwbAaLxAwISkn4QgL99L2EISWAC4QaOkPePX9l9Q0sHjk31njYzIfrM4NsZ6Kk/OGd7h8c1HCCLnn3Q==}
+  '@canton-network/core-wallet-dapp-rpc-client@1.22.0':
+    resolution: {integrity: sha512-QhBhxiKaeZwe3nPOpSq8bTFTNMCdkHQSmXPeF7xOOQJzliKiw+cKKyTYFchMLbU0ujc5DoPRbZ2kQkNymfX/gA==}
 
   '@canton-network/core-wallet-discovery@1.18.0':
     resolution: {integrity: sha512-5PMbY36ycmSDdaMvIaGVSpPsvTRweNccTCvkSxN36K+UtaqSjt32D5KfNLmeOcWP+9l8saBenlLQh8pbVqrK0w==}
 
-  '@canton-network/core-wallet-services@2.6.0':
-    resolution: {integrity: sha512-ANYWgUwIob0YrY68L8BYdBg3Hgqmie9EOGm3QLlN8G07BWinwSd/jDDYco+I8u+9KpV8+r/xytgbYfd8ae+ANw==}
+  '@canton-network/core-wallet-services@2.9.0':
+    resolution: {integrity: sha512-tDv6MmZIG2hq7PRhVCpV5KBRNwp3O5HYz2n4Iwfq0qvMnx32gr+dqFmcDcIk2oCOsefN9mPmDjnpxmP8JWtpsQ==}
 
-  '@canton-network/core-wallet-store-sql@3.0.0':
-    resolution: {integrity: sha512-3b/FwBV1JmBtDigMs23wNLRkafDucyJb0czpopfzGITFj726gFUkVJU0lB7xTf2esCsdi/Ykqqu+yufj1xumeQ==}
+  '@canton-network/core-wallet-store-sql@3.3.0':
+    resolution: {integrity: sha512-YaDF71Xx5zTS17fmfbgiDzddSaF0Odl0iwmaV5Bwa60Q2lui7DrI9px9tx2uQC6jwcpYg0rKHZLKQcWN7EJuwg==}
 
   '@canton-network/core-wallet-store@1.19.0':
     resolution: {integrity: sha512-8jLoIPtz5e1SNcMn4MadBDzCLYsWE1ZaXviPNowRznqHzfjje85RPkvLkqZuSpcLGtSAewqi9LyqOgjQwg/EYA==}
 
-  '@canton-network/core-wallet-store@2.0.0':
-    resolution: {integrity: sha512-PHCyd44OYqh9eezkS8LPgpTTxZiqBSw3HBQ11rcQBVUX2+ilJIRwIzsuyLuoKzIuQ1vVbwotSyr2Jx9q3SqT8w==}
+  '@canton-network/core-wallet-store@2.3.0':
+    resolution: {integrity: sha512-51RowriLoCrybyP1g8XA+jayT3lpJY/bAB/tzobrPGbNIirGNEYHshCtakZHSzDozNcnbIlrZ+eKJJpEtjmMTA==}
 
   '@canton-network/core-wallet-ui-components@1.20.0':
     resolution: {integrity: sha512-zvEuDBm+jdvM/9ubJPa4bU7n/mYlIY1qre/OcxCfyyE4FVOj1cHnD0kABRuM3lNVyYmuzDEj1PVY4bhXzNjVXA==}
@@ -1021,16 +1024,16 @@ packages:
       react-dom:
         optional: true
 
-  '@canton-network/core-wallet-ui-components@1.22.0':
-    resolution: {integrity: sha512-pHmqToF6NCOutrKSzhkPkNfh5osCqUK0GViGBvT0kgdbwUI24Jn+CkcP9KOnM3yXxe7xsAE5QKDb+Lvm6lR8Aw==}
+  '@canton-network/core-wallet-ui-components@1.25.0':
+    resolution: {integrity: sha512-fdTimW21TwoNMbMjhtuE5X/S7Egdv7Vc3JFEJhX+Y/ZvOe7E0EqquMqkVA+tLeQXKgqVFFHyi6gIy0sNT8gFRA==}
     peerDependencies:
-      '@canton-network/core-token-standard': ^1.20.0
-      '@canton-network/core-token-standard-service': ^2.6.0
-      '@canton-network/core-token-standard-v2': ^1.8.0
-      '@canton-network/core-tx-parser': ^1.20.0
-      '@mui/icons-material': ^9.5.0
+      '@canton-network/core-token-standard': ^1.23.0
+      '@canton-network/core-token-standard-service': ^2.9.0
+      '@canton-network/core-token-standard-v2': ^1.11.0
+      '@canton-network/core-tx-parser': ^1.23.0
+      '@mui/icons-material': ^9.6.0
       '@mui/material': ^9.6.0
-      '@tanstack/react-query': ^5.108.4
+      '@tanstack/react-query': ^5.108.6
       decimal.js: ^10.6.0
       react: ^19.3.1
       react-dom: ^19.3.1
@@ -1059,8 +1062,8 @@ packages:
   '@canton-network/core-wallet-user-rpc-client@1.19.0':
     resolution: {integrity: sha512-YnAkvZg3wiceWlQqSfe3uOgve6GUCJi2dPIYJOuOSJ63anhOU3yPScWcxYWjmwvY7/xc/B28UcRnRk5qdKXO4A==}
 
-  '@canton-network/core-wallet-user-rpc-client@1.21.0':
-    resolution: {integrity: sha512-b/CybmMZ0aEd/TxUkQJidhKcRVQCgLevF7ZZTHNNp14QlcMN90S842cMOulSU4eNFDbhV3o/kIyTxv6C+1VTXQ==}
+  '@canton-network/core-wallet-user-rpc-client@1.24.0':
+    resolution: {integrity: sha512-d7/vSL4oYa9rXO22t2yUnZnzJelLmKr3bE0PJdbnnsUy9g0ESvyOoMbRQW0qlqZxZqEowx/fr7HwYor4u+mNGw==}
 
   '@canton-network/dapp-sdk@1.10.0':
     resolution: {integrity: sha512-tx4nMDI7i7JvH0qZ6xUgflBi1xT1TRoELOmd6lM0Suc1/PeX0OrJz7BI29r+nybzSmRdpubA5akp4JC+T38/kQ==}
@@ -1073,8 +1076,8 @@ packages:
       '@walletconnect/types':
         optional: true
 
-  '@canton-network/wallet-gateway-remote@1.16.0':
-    resolution: {integrity: sha512-VC39xpr4PywGrmg1Voa1KE6Ogacij+QSjKvsim02C7sfmgVE5DzulIuSc27gGzXeWdixnAUdK9cGpk95Z9cv/Q==}
+  '@canton-network/wallet-gateway-remote@1.18.0':
+    resolution: {integrity: sha512-v1gpcfwN1XpgxBaiXpvEOl/3p/I0OhKP8RE6F0s2drdbg02xh7Df0BN/RBzc2bupVxCs2F8n5uffV0oSzU4lgA==}
     hasBin: true
 
   '@cbor-extract/cbor-extract-darwin-arm64@2.2.3':
@@ -1245,8 +1248,8 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@fireblocks/ts-sdk@36.2.0':
-    resolution: {integrity: sha512-ecVOJ/v38CWZsxSFXzV8KmVZhN+gjpSbL8egwdREYIzl1kbTCpMhyAb27Md9h5mSxC32D6almnIAMx/yjchZ6Q==}
+  '@fireblocks/ts-sdk@37.1.0':
+    resolution: {integrity: sha512-2Rc3I4JUYKHI4Ue29vUwb5V+BoXecO+ZiTp+AdTDEJZ67fawzWqQ6QXaygoiBGnivuy1KDTJWswIF1da0WrSsA==}
 
   '@floating-ui/core@1.8.1':
     resolution: {integrity: sha512-ICELHXRERaMRzWhB8/3NbOyS+2C/bCmb1xblaZnXoI8Uv5L1vRLtw7ZHKKWC3OXstsWfBxQQRYFWnJbE4pR1lA==}
@@ -1389,6 +1392,10 @@ packages:
     resolution: {integrity: sha512-gbKGcRUYIjA3/zCCNaWDciTMFI0dCkvou3TL8Zmy5Nc7sJ47a0jtOeZoTaMxkuqRo9cRhjOdZJXegxYE5FN/xw==}
     engines: {node: ^14.21.3 || >=16}
 
+  '@noble/curves@2.5.0':
+    resolution: {integrity: sha512-5PmvPl+TYtKIANX9oGbLxmwjRI2LDwO4jtu5KdHZxm+jVKpRcs8BGlBj3kZjIPkYnVMyEzEzdSXHtsuhcMuidQ==}
+    engines: {node: '>= 20.19.0'}
+
   '@noble/hashes@1.3.3':
     resolution: {integrity: sha512-V7/fPHgl+jsVPXqqeOzT8egNj2iBIVt+ECeMMG8TdcnTikP3oaBtUVqpT/gYCR68aEBJSF+XbYUxStjbFMqIIA==}
     engines: {node: '>= 16'}
@@ -1412,6 +1419,14 @@ packages:
   '@noble/hashes@1.8.2':
     resolution: {integrity: sha512-VikVyIydzTgljeRv24Tm3dC6OlUzV9maz6WNtXgNsXXqSWsLggZ5SiVRjnIOuPIscCxpV/8PszvRW2mpsVgKBA==}
     engines: {node: ^14.21.3 || >=16}
+
+  '@noble/hashes@2.5.0':
+    resolution: {integrity: sha512-SJV8dKyHXdSX3YveupF9LGoP5fzCZVsB0uC9m30zc0b3/K6yElQq4VKAaCnw06yr2/sznoE7FrBBFRVtiUi7nA==}
+    engines: {node: '>= 20.19.0'}
+
+  '@noble/post-quantum@0.8.0':
+    resolution: {integrity: sha512-9ce7fJde2iItyW7zUS4GH3d3xhOshmLs9+a7Lv1nKyNELuLs0ylq9+wT6ASuERGjac0wH0MqaNlMcCAJRDYAtw==}
+    engines: {node: '>= 20.19.0'}
 
   '@oxc-parser/binding-android-arm-eabi@0.162.0':
     resolution: {integrity: sha512-zQPzW27l3cG4C35bgQRErvfJnpeeO3A0Aj8raXQMH7619SS+Wjlg+m3hB2QQXGPrGP+ea3ZyAI9YLwXcwP3aBA==}
@@ -4453,9 +4468,6 @@ packages:
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
-  tweetnacl-util@0.15.1:
-    resolution: {integrity: sha512-RKJBIj8lySrShN4w6i/BonWp2Z/uxwC3h4y7xsRrpP59ZboCd0GpEVsOnMDYLMmKBpYhb5TgHzZXy7wTfYFBRw==}
-
   tweetnacl@1.0.3:
     resolution: {integrity: sha512-6rt+RN7aOi1nGMyC4Xa5DdYiukl2UWCbcJft7YhxReBGQD7OAM8Pbxw6YMo4r2diNEA8FEmu32YOn9rhaiE5yw==}
 
@@ -5092,16 +5104,17 @@ snapshots:
     dependencies:
       '@canton-network/core-types': 2.4.0
 
-  '@canton-network/core-ledger-client-types@2.6.0':
+  '@canton-network/core-ledger-client-types@2.8.0':
     dependencies:
-      '@canton-network/core-types': 2.6.0
+      '@canton-network/core-types': 2.8.0
 
-  '@canton-network/core-ledger-client@2.6.0(supports-color@10.2.2)':
+  '@canton-network/core-ledger-client@2.9.0(supports-color@10.2.2)':
     dependencies:
-      '@canton-network/core-ledger-client-types': 2.6.0
-      '@canton-network/core-ledger-proto': 1.19.0
-      '@canton-network/core-types': 2.6.0
-      '@canton-network/core-wallet-auth': 2.6.0(supports-color@10.2.2)
+      '@canton-network/core-ledger-client-types': 2.8.0
+      '@canton-network/core-ledger-proto': 1.21.0
+      '@canton-network/core-signing-scheme': 1.2.0
+      '@canton-network/core-types': 2.8.0
+      '@canton-network/core-wallet-auth': 2.9.0(supports-color@10.2.2)
       '@logtape/logtape': 2.4.3
       openapi-fetch: 0.17.0
     transitivePeerDependencies:
@@ -5112,7 +5125,7 @@ snapshots:
       '@protobuf-ts/runtime': 2.11.1
       '@protobuf-ts/runtime-rpc': 2.11.1
 
-  '@canton-network/core-ledger-proto@1.19.0':
+  '@canton-network/core-ledger-proto@1.21.0':
     dependencies:
       '@protobuf-ts/runtime': 2.11.1
       '@protobuf-ts/runtime-rpc': 2.11.1
@@ -5134,7 +5147,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@canton-network/core-rpc-errors@1.19.0(supports-color@10.2.2)':
+  '@canton-network/core-rpc-errors@1.21.0(supports-color@10.2.2)':
     dependencies:
       '@metamask/rpc-errors': 7.0.3(supports-color@10.2.2)
     transitivePeerDependencies:
@@ -5147,30 +5160,33 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@canton-network/core-rpc-transport@1.20.0(supports-color@10.2.2)':
+  '@canton-network/core-rpc-transport@1.23.0(supports-color@10.2.2)':
     dependencies:
-      '@canton-network/core-rpc-errors': 1.19.0(supports-color@10.2.2)
-      '@canton-network/core-types': 2.6.0
+      '@canton-network/core-rpc-errors': 1.21.0(supports-color@10.2.2)
+      '@canton-network/core-types': 2.8.0
     transitivePeerDependencies:
       - supports-color
 
-  '@canton-network/core-signing-bitgo@1.10.0':
+  '@canton-network/core-signing-bitgo@1.12.0':
     dependencies:
       '@bitgo/sdk-lib-mpc': 11.7.3
-      '@canton-network/core-signing-lib': 1.20.0
+      '@canton-network/core-signing-lib': 1.22.0
+      '@canton-network/core-signing-scheme': 1.2.0
       zod: 4.6.7
     transitivePeerDependencies:
       - '@silencelaboratories/dkls-wasm-ll-bundler'
       - '@silencelaboratories/dkls-wasm-ll-vrf-bundler'
       - '@silencelaboratories/eddsa-wasm-bundler'
 
-  '@canton-network/core-signing-blockdaemon@1.20.0':
+  '@canton-network/core-signing-blockdaemon@1.22.0':
     dependencies:
-      '@canton-network/core-signing-lib': 1.20.0
+      '@canton-network/core-signing-lib': 1.22.0
+      '@canton-network/core-signing-scheme': 1.2.0
 
-  '@canton-network/core-signing-dfns@0.14.7':
+  '@canton-network/core-signing-dfns@0.14.10':
     dependencies:
-      '@canton-network/core-signing-lib': 1.20.0
+      '@canton-network/core-signing-lib': 1.22.0
+      '@canton-network/core-signing-scheme': 1.2.0
       '@dfns/sdk': 0.8.39
       '@dfns/sdk-keysigner': 0.8.39(@dfns/sdk@0.8.39)
       '@logtape/logtape': 2.4.3
@@ -5179,15 +5195,17 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@canton-network/core-signing-dsrv@1.1.0':
+  '@canton-network/core-signing-dsrv@1.3.0':
     dependencies:
-      '@canton-network/core-signing-lib': 1.20.0
+      '@canton-network/core-signing-lib': 1.22.0
+      '@canton-network/core-signing-scheme': 1.2.0
       '@logtape/logtape': 2.4.3
 
-  '@canton-network/core-signing-fireblocks@1.20.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@canton-network/core-signing-fireblocks@1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
-      '@canton-network/core-signing-lib': 1.20.0
-      '@fireblocks/ts-sdk': 36.2.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+      '@canton-network/core-signing-lib': 1.22.0
+      '@canton-network/core-signing-scheme': 1.2.0
+      '@fireblocks/ts-sdk': 37.1.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       '@logtape/logtape': 2.4.3
       lodash: 4.18.1
       zod: 4.6.7
@@ -5195,33 +5213,35 @@ snapshots:
       - debug
       - supports-color
 
-  '@canton-network/core-signing-internal@2.6.0(supports-color@10.2.2)':
+  '@canton-network/core-signing-internal@2.9.0':
     dependencies:
-      '@canton-network/core-signing-lib': 1.20.0
-      '@canton-network/core-wallet-auth': 2.6.0(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
+      '@canton-network/core-signing-lib': 1.22.0
+      '@canton-network/core-signing-scheme': 1.2.0
 
-  '@canton-network/core-signing-lib@1.20.0':
+  '@canton-network/core-signing-lib@1.22.0':
     dependencies:
-      tweetnacl: 1.0.3
-      tweetnacl-util: 0.15.1
       zod: 4.6.7
 
-  '@canton-network/core-signing-participant@1.20.0':
+  '@canton-network/core-signing-participant@1.22.0':
     dependencies:
-      '@canton-network/core-signing-lib': 1.20.0
+      '@canton-network/core-signing-lib': 1.22.0
 
-  '@canton-network/core-signing-securosys@0.5.7':
+  '@canton-network/core-signing-scheme@1.2.0':
     dependencies:
-      '@canton-network/core-signing-lib': 1.20.0
+      '@canton-network/core-types': 2.8.0
+      '@noble/post-quantum': 0.8.0
+      tweetnacl: 1.0.3
+
+  '@canton-network/core-signing-securosys@0.5.10':
+    dependencies:
+      '@canton-network/core-signing-lib': 1.22.0
       '@logtape/logtape': 2.4.3
       undici: 8.14.1
 
-  '@canton-network/core-signing-store-sql@2.6.0(@types/node@24.19.5)(supports-color@10.2.2)':
+  '@canton-network/core-signing-store-sql@2.9.0(@types/node@24.19.5)(supports-color@10.2.2)':
     dependencies:
-      '@canton-network/core-signing-lib': 1.20.0
-      '@canton-network/core-wallet-auth': 2.6.0(supports-color@10.2.2)
+      '@canton-network/core-signing-lib': 1.22.0
+      '@canton-network/core-wallet-auth': 2.9.0(supports-color@10.2.2)
       '@logtape/logtape': 2.4.3
       better-sqlite3: 13.2.0
       commander: 15.1.0
@@ -5247,16 +5267,16 @@ snapshots:
       '@canton-network/core-ledger-proto': 1.17.0
       '@canton-network/core-tx-hashing': 1.2.0
 
-  '@canton-network/core-tx-visualizer@2.0.0':
+  '@canton-network/core-tx-visualizer@2.2.0':
     dependencies:
-      '@canton-network/core-ledger-proto': 1.19.0
+      '@canton-network/core-ledger-proto': 1.21.0
 
   '@canton-network/core-types@2.4.0':
     dependencies:
       '@daml/types': 3.8.1
       zod: 4.6.7
 
-  '@canton-network/core-types@2.6.0':
+  '@canton-network/core-types@2.8.0':
     dependencies:
       '@daml/types': 3.8.1
       zod: 4.6.7
@@ -5271,9 +5291,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@canton-network/core-wallet-auth@2.6.0(supports-color@10.2.2)':
+  '@canton-network/core-wallet-auth@2.9.0(supports-color@10.2.2)':
     dependencies:
-      '@canton-network/core-rpc-errors': 1.19.0(supports-color@10.2.2)
+      '@canton-network/core-rpc-errors': 1.21.0(supports-color@10.2.2)
+      '@canton-network/core-signing-scheme': 1.2.0
+      '@canton-network/core-types': 2.8.0
       '@logtape/logtape': 2.4.3
       jose: 6.3.1
       typescript-lru-cache: 2.0.0
@@ -5295,10 +5317,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@canton-network/core-wallet-dapp-rpc-client@1.20.0(supports-color@10.2.2)':
+  '@canton-network/core-wallet-dapp-rpc-client@1.22.0(supports-color@10.2.2)':
     dependencies:
-      '@canton-network/core-rpc-transport': 1.20.0(supports-color@10.2.2)
-      '@canton-network/core-types': 2.6.0
+      '@canton-network/core-rpc-transport': 1.23.0(supports-color@10.2.2)
+      '@canton-network/core-types': 2.8.0
     transitivePeerDependencies:
       - supports-color
 
@@ -5310,26 +5332,27 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@canton-network/core-wallet-services@2.6.0(supports-color@10.2.2)':
+  '@canton-network/core-wallet-services@2.9.0(supports-color@10.2.2)':
     dependencies:
-      '@canton-network/core-ledger-client': 2.6.0(supports-color@10.2.2)
-      '@canton-network/core-rpc-errors': 1.19.0(supports-color@10.2.2)
-      '@canton-network/core-signing-lib': 1.20.0
-      '@canton-network/core-wallet-auth': 2.6.0(supports-color@10.2.2)
-      '@canton-network/core-wallet-dapp-rpc-client': 1.20.0(supports-color@10.2.2)
-      '@canton-network/core-wallet-store': 2.0.0(supports-color@10.2.2)
-      '@canton-network/core-wallet-user-rpc-client': 1.21.0(supports-color@10.2.2)
+      '@canton-network/core-ledger-client': 2.9.0(supports-color@10.2.2)
+      '@canton-network/core-rpc-errors': 1.21.0(supports-color@10.2.2)
+      '@canton-network/core-signing-lib': 1.22.0
+      '@canton-network/core-signing-scheme': 1.2.0
+      '@canton-network/core-wallet-auth': 2.9.0(supports-color@10.2.2)
+      '@canton-network/core-wallet-dapp-rpc-client': 1.22.0(supports-color@10.2.2)
+      '@canton-network/core-wallet-store': 2.3.0(supports-color@10.2.2)
+      '@canton-network/core-wallet-user-rpc-client': 1.24.0(supports-color@10.2.2)
       '@logtape/logtape': 2.4.3
       pino: 10.4.0
     transitivePeerDependencies:
       - supports-color
 
-  '@canton-network/core-wallet-store-sql@3.0.0(@types/node@24.19.5)(supports-color@10.2.2)':
+  '@canton-network/core-wallet-store-sql@3.3.0(@types/node@24.19.5)(supports-color@10.2.2)':
     dependencies:
-      '@canton-network/core-rpc-errors': 1.19.0(supports-color@10.2.2)
-      '@canton-network/core-types': 2.6.0
-      '@canton-network/core-wallet-auth': 2.6.0(supports-color@10.2.2)
-      '@canton-network/core-wallet-store': 2.0.0(supports-color@10.2.2)
+      '@canton-network/core-rpc-errors': 1.21.0(supports-color@10.2.2)
+      '@canton-network/core-types': 2.8.0
+      '@canton-network/core-wallet-auth': 2.9.0(supports-color@10.2.2)
+      '@canton-network/core-wallet-store': 2.3.0(supports-color@10.2.2)
       '@logtape/logtape': 2.4.3
       better-sqlite3: 13.2.0
       commander: 15.1.0
@@ -5348,9 +5371,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@canton-network/core-wallet-store@2.0.0(supports-color@10.2.2)':
+  '@canton-network/core-wallet-store@2.3.0(supports-color@10.2.2)':
     dependencies:
-      '@canton-network/core-wallet-auth': 2.6.0(supports-color@10.2.2)
+      '@canton-network/core-wallet-auth': 2.9.0(supports-color@10.2.2)
       zod: 4.6.7
     transitivePeerDependencies:
       - supports-color
@@ -5374,13 +5397,14 @@ snapshots:
       - '@types/react'
       - supports-color
 
-  '@canton-network/core-wallet-ui-components@1.22.0(@popperjs/core@2.11.8)(@types/react@19.3.4)(decimal.js@10.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)':
+  '@canton-network/core-wallet-ui-components@1.25.0(@popperjs/core@2.11.8)(@types/react@19.3.4)(decimal.js@10.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)':
     dependencies:
-      '@canton-network/core-rpc-errors': 1.19.0(supports-color@10.2.2)
-      '@canton-network/core-tx-visualizer': 2.0.0
-      '@canton-network/core-types': 2.6.0
-      '@canton-network/core-wallet-store': 2.0.0(supports-color@10.2.2)
-      '@canton-network/core-wallet-user-rpc-client': 1.21.0(supports-color@10.2.2)
+      '@canton-network/core-rpc-errors': 1.21.0(supports-color@10.2.2)
+      '@canton-network/core-signing-scheme': 1.2.0
+      '@canton-network/core-tx-visualizer': 2.2.0
+      '@canton-network/core-types': 2.8.0
+      '@canton-network/core-wallet-store': 2.3.0(supports-color@10.2.2)
+      '@canton-network/core-wallet-user-rpc-client': 1.24.0(supports-color@10.2.2)
       '@lit/react': 1.0.8(@types/react@19.3.4)
       '@logtape/logtape': 2.4.3
       bootstrap: 5.3.9(@popperjs/core@2.11.8)
@@ -5401,10 +5425,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@canton-network/core-wallet-user-rpc-client@1.21.0(supports-color@10.2.2)':
+  '@canton-network/core-wallet-user-rpc-client@1.24.0(supports-color@10.2.2)':
     dependencies:
-      '@canton-network/core-rpc-transport': 1.20.0(supports-color@10.2.2)
-      '@canton-network/core-types': 2.6.0
+      '@canton-network/core-rpc-transport': 1.23.0(supports-color@10.2.2)
+      '@canton-network/core-types': 2.8.0
     transitivePeerDependencies:
       - supports-color
 
@@ -5432,29 +5456,31 @@ snapshots:
       - react-dom
       - supports-color
 
-  '@canton-network/wallet-gateway-remote@1.16.0(@popperjs/core@2.11.8)(@types/node@24.19.5)(@types/react@19.3.4)(debug@4.4.3(supports-color@10.2.2))(decimal.js@10.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)':
+  '@canton-network/wallet-gateway-remote@1.18.0(@popperjs/core@2.11.8)(@types/node@24.19.5)(@types/react@19.3.4)(debug@4.4.3(supports-color@10.2.2))(decimal.js@10.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)':
     dependencies:
-      '@canton-network/core-ledger-client': 2.6.0(supports-color@10.2.2)
-      '@canton-network/core-rpc-errors': 1.19.0(supports-color@10.2.2)
-      '@canton-network/core-rpc-transport': 1.20.0(supports-color@10.2.2)
-      '@canton-network/core-signing-bitgo': 1.10.0
-      '@canton-network/core-signing-blockdaemon': 1.20.0
-      '@canton-network/core-signing-dfns': 0.14.7
-      '@canton-network/core-signing-dsrv': 1.1.0
-      '@canton-network/core-signing-fireblocks': 1.20.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
-      '@canton-network/core-signing-internal': 2.6.0(supports-color@10.2.2)
-      '@canton-network/core-signing-lib': 1.20.0
-      '@canton-network/core-signing-participant': 1.20.0
-      '@canton-network/core-signing-securosys': 0.5.7
-      '@canton-network/core-signing-store-sql': 2.6.0(@types/node@24.19.5)(supports-color@10.2.2)
-      '@canton-network/core-tx-visualizer': 2.0.0
-      '@canton-network/core-types': 2.6.0
-      '@canton-network/core-wallet-auth': 2.6.0(supports-color@10.2.2)
-      '@canton-network/core-wallet-services': 2.6.0(supports-color@10.2.2)
-      '@canton-network/core-wallet-store': 2.0.0(supports-color@10.2.2)
-      '@canton-network/core-wallet-store-sql': 3.0.0(@types/node@24.19.5)(supports-color@10.2.2)
-      '@canton-network/core-wallet-ui-components': 1.22.0(@popperjs/core@2.11.8)(@types/react@19.3.4)(decimal.js@10.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)
-      '@canton-network/core-wallet-user-rpc-client': 1.21.0(supports-color@10.2.2)
+      '@canton-network/core-ledger-client': 2.9.0(supports-color@10.2.2)
+      '@canton-network/core-ledger-proto': 1.21.0
+      '@canton-network/core-rpc-errors': 1.21.0(supports-color@10.2.2)
+      '@canton-network/core-rpc-transport': 1.23.0(supports-color@10.2.2)
+      '@canton-network/core-signing-bitgo': 1.12.0
+      '@canton-network/core-signing-blockdaemon': 1.22.0
+      '@canton-network/core-signing-dfns': 0.14.10
+      '@canton-network/core-signing-dsrv': 1.3.0
+      '@canton-network/core-signing-fireblocks': 1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+      '@canton-network/core-signing-internal': 2.9.0
+      '@canton-network/core-signing-lib': 1.22.0
+      '@canton-network/core-signing-participant': 1.22.0
+      '@canton-network/core-signing-scheme': 1.2.0
+      '@canton-network/core-signing-securosys': 0.5.10
+      '@canton-network/core-signing-store-sql': 2.9.0(@types/node@24.19.5)(supports-color@10.2.2)
+      '@canton-network/core-tx-visualizer': 2.2.0
+      '@canton-network/core-types': 2.8.0
+      '@canton-network/core-wallet-auth': 2.9.0(supports-color@10.2.2)
+      '@canton-network/core-wallet-services': 2.9.0(supports-color@10.2.2)
+      '@canton-network/core-wallet-store': 2.3.0(supports-color@10.2.2)
+      '@canton-network/core-wallet-store-sql': 3.3.0(@types/node@24.19.5)(supports-color@10.2.2)
+      '@canton-network/core-wallet-ui-components': 1.25.0(@popperjs/core@2.11.8)(@types/react@19.3.4)(decimal.js@10.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)
+      '@canton-network/core-wallet-user-rpc-client': 1.24.0(supports-color@10.2.2)
       '@commander-js/extra-typings': 15.1.0(commander@15.1.0)
       '@logtape/adaptor-pino': 2.4.3(@logtape/logtape@2.4.3)(pino@10.4.0)
       '@logtape/logtape': 2.4.3
@@ -5694,7 +5720,7 @@ snapshots:
     optionalDependencies:
       '@noble/hashes': 1.8.2
 
-  '@fireblocks/ts-sdk@36.2.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@fireblocks/ts-sdk@37.1.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       axios: 1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       jsonwebtoken: 9.0.3
@@ -5859,6 +5885,10 @@ snapshots:
     dependencies:
       '@noble/hashes': 1.8.0
 
+  '@noble/curves@2.5.0':
+    dependencies:
+      '@noble/hashes': 2.5.0
+
   '@noble/hashes@1.3.3': {}
 
   '@noble/hashes@1.4.0': {}
@@ -5870,6 +5900,13 @@ snapshots:
   '@noble/hashes@1.8.0': {}
 
   '@noble/hashes@1.8.2': {}
+
+  '@noble/hashes@2.5.0': {}
+
+  '@noble/post-quantum@0.8.0':
+    dependencies:
+      '@noble/curves': 2.5.0
+      '@noble/hashes': 2.5.0
 
   '@oxc-parser/binding-android-arm-eabi@0.162.0':
     optional: true
@@ -9259,8 +9296,6 @@ snapshots:
 
   tslib@2.9.1:
     optional: true
-
-  tweetnacl-util@0.15.1: {}
 
   tweetnacl@1.0.3: {}
 

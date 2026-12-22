@@ -23,7 +23,7 @@ You need Node 24.15 or later, pnpm, the Daml SDK 3.5 (`dpm`), and Docker running
    pnpm stack up
    ```
 
-3. Open http://localhost:3012, pick Wallet Gateway in the wallet picker and log in with the client secret `unsafe`. Create each party in the gateway with the `wallet-kernel` signing provider (with `participant`, the validator merges the party's Amulets and accepting a grant fails).
+3. Open http://localhost:3012, pick Wallet Gateway in the wallet picker and log in with the client secret `unsafe`. Create each party in the gateway with **Wallet Gateway (development only)** as the signing provider. With **Participant Node**, the validator merges the party's Amulets and accepting a grant fails.
 4. In the account menu, use **Tap Amulet** to get 100 AMT. After a fresh LocalNet start, it fails until the first mining round opens, about ten minutes later.
 5. Create a grant for a second party from the gateway. To accept and claim it, make that party the wallet's primary party: the dApp acts as whichever party the wallet reports.
 
