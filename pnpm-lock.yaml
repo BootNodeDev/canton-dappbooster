@@ -330,8 +330,8 @@ importers:
   canton-create/scaffold/localnet:
     devDependencies:
       '@bootnodedev/canton-barebones':
-        specifier: 0.8.0
-        version: 0.8.0
+        specifier: 0.9.0
+        version: 0.9.0
       '@canton-network/wallet-gateway-remote':
         specifier: 1.16.0
         version: 1.16.0(@popperjs/core@2.11.8)(@types/node@24.19.5)(@types/react@19.3.4)(debug@4.4.3(supports-color@10.2.2))(decimal.js@10.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)
@@ -891,8 +891,8 @@ packages:
   '@bitgo/wasm-mps@1.17.0':
     resolution: {integrity: sha512-R80uUWJ2RGENlFaAQJKatdr/wZzNNuIGX3kcMriYOLuRtIIFrVMAeDwsSaS+XPEgPEPNgOCM1t2HFx01C0HsHg==}
 
-  '@bootnodedev/canton-barebones@0.8.0':
-    resolution: {integrity: sha512-fYYhOytO3B3+xY9j4sMaMFIJpE8aSq5PUiROnWaqwReEr18xW+whuJWVEhyFmmg5fJvPpBC6frEDufyFwkVDRw==}
+  '@bootnodedev/canton-barebones@0.9.0':
+    resolution: {integrity: sha512-QSA4h44vsVPOR293zVAVYAOjwslY7aAXR8kIamGtfodN+oxnLNhi5rpCmPI6RNxs35eQb49Ek+o4KdhjX+PJQQ==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -5076,7 +5076,7 @@ snapshots:
 
   '@bitgo/wasm-mps@1.17.0': {}
 
-  '@bootnodedev/canton-barebones@0.8.0':
+  '@bootnodedev/canton-barebones@0.9.0':
     dependencies:
       js-yaml: 4.3.3
       zod: 4.6.7
