@@ -46,9 +46,9 @@ internal structure is in [`architecture.md`](architecture.md). Deltas for this a
 
 ## The DARs
 
-- **The Daml packages are binaries in `vendor/`, built elsewhere.** A new one, or a new build of
+- **The Daml packages are binaries in `daml/dars/`, built elsewhere.** A new one, or a new build of
   either, updates its column in [`architecture.md`](architecture.md#the-committed-dars) in the same
-  change. Replace the binary, run `sha256sum vendor/*.dar`, and update the column by hand.
+  change. Replace the binary, run `sha256sum daml/dars/*.dar`, and update the column by hand.
 - **`canton-token-forge.dar` is token-vesting's file, byte for byte.** Both examples upload it to
   one LocalNet. A participant refuses a second package at a name and version it already holds, so
   a new release goes to both examples together.

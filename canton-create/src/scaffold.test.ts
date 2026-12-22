@@ -55,7 +55,7 @@ describe('the starter', () => {
     expect(fs.existsSync(path.join(target, 'node_modules'))).toBe(false)
   })
 
-  it('adds the DAML tooling because the starter has a contract', () => {
+  it('adds the DAML tooling beside the contract', () => {
     const target = path.join(work, 'my-app')
 
     scaffold({
@@ -170,7 +170,7 @@ describe('the layer rule', () => {
     return dir
   }
 
-  it('leaves out the DAML tooling when the app has no daml/', () => {
+  it('adds the DAML tooling when the app has no daml/', () => {
     const target = path.join(work, 'out')
 
     const scaffoldDir = fakeScaffold({})
@@ -182,7 +182,7 @@ describe('the layer rule', () => {
       localnet: false,
     })
 
-    expect(fs.existsSync(path.join(target, 'scripts/build-dar.mjs'))).toBe(false)
+    expect(fs.existsSync(path.join(target, 'scripts/build-dar.mjs'))).toBe(true)
   })
 
   it('refuses a layer that rewrites a file an earlier one wrote', () => {

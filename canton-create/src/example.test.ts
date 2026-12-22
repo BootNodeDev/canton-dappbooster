@@ -124,17 +124,15 @@ describe('scaffolding an example', () => {
       localnet: false,
     })
 
-    const manifest = JSON.parse(fs.readFileSync(path.join(target, 'package.json'), 'utf8'))
-    expect(manifest).toEqual({
-      name: 'hello',
-      private: true,
-      version: '0.0.0',
-      scripts: { dev: 'vite' },
-    })
+    const { scripts, ...manifest } = JSON.parse(
+      fs.readFileSync(path.join(target, 'package.json'), 'utf8'),
+    )
+    expect(manifest).toEqual({ name: 'hello', private: true, version: '0.0.0' })
+    expect(scripts.dev).toBe('vite')
     expect(fs.existsSync(path.join(target, '.gitignore'))).toBe(true)
   })
 
-  it('adds the local network on top of an example', async () => {
+  it('adds the DAML tooling and the local network on top of an example', async () => {
     const appDir = await fetchExample(fixture, work)
     const target = path.join(work, 'hello')
 
@@ -147,6 +145,6 @@ describe('scaffolding an example', () => {
     })
 
     expect(fs.existsSync(path.join(target, 'scripts/dev-stack.sh'))).toBe(true)
-    expect(fs.existsSync(path.join(target, 'scripts/build-dar.mjs'))).toBe(false)
+    expect(fs.existsSync(path.join(target, 'scripts/build-dar.mjs'))).toBe(true)
   })
 })

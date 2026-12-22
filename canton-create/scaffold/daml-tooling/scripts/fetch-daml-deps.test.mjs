@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { describe, it } from 'node:test'
 import { newest, pick, targets } from './fetch-daml-deps.mjs'
@@ -73,5 +76,26 @@ describe('daml.yaml data-dependencies', () => {
       'splice-api-token-metadata-v1',
       'splice-api-token-transfer-instruction-v1',
     ])
+  })
+})
+
+describe('an app with no model', () => {
+  it('stops and names the missing daml/daml.yaml', () => {
+    const app = fs.mkdtempSync(path.join(os.tmpdir(), 'fetch-daml-deps-'))
+    try {
+      const run = spawnSync(
+        process.execPath,
+        [path.join(import.meta.dirname, 'fetch-daml-deps.mjs')],
+        { env: { ...process.env, CANTON_APP_DIR: app }, encoding: 'utf8' },
+      )
+
+      assert.equal(run.status, 1)
+      assert.equal(
+        run.stderr,
+        'fetch-daml-deps: no daml/daml.yaml, so this app has no Daml model to build.\n',
+      )
+    } finally {
+      fs.rmSync(app, { recursive: true, force: true })
+    }
   })
 })

@@ -105,6 +105,11 @@ const resolveRelease = () => {
 }
 
 const main = async () => {
+  if (!fs.existsSync(path.join(DAML_DIR, 'daml.yaml'))) {
+    console.error('fetch-daml-deps: no daml/daml.yaml, so this app has no Daml model to build.')
+    process.exit(1)
+  }
+
   const wanted = targets()
   if (wanted.length === 0) {
     return

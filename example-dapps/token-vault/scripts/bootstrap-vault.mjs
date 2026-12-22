@@ -38,7 +38,7 @@ export const SHARE = {
 }
 
 // Forge first, so a failed upload names the registry; the vault does not depend on it.
-const VENDORED_DARS = ['canton-token-forge.dar', 'canton-token-vault.dar']
+const PREBUILT_DARS = ['canton-token-forge.dar', 'canton-token-vault.dar']
 
 // Int64 travels as a JSON string, and an absent Optional as null rather than omitted.
 export const instrumentConfigArgs = (admin, instrument) => ({
@@ -75,11 +75,11 @@ export const instrumentDrift = (createArgument, instrument) => {
 }
 
 const uploadDars = async () => {
-  for (const dar of VENDORED_DARS) {
+  for (const dar of PREBUILT_DARS) {
     const response = await fetch(`${JSON_API_URL}/v2/packages`, {
       method: 'POST',
       headers: { authorization: bearer(), 'content-type': 'application/octet-stream' },
-      body: readFileSync(path.join(import.meta.dirname, '..', 'vendor', dar)),
+      body: readFileSync(path.join(import.meta.dirname, '..', 'daml/dars', dar)),
     })
     // A LocalNet takes an identical package again with a 200; some participants answer 409.
     if (!response.ok && response.status !== 409) {

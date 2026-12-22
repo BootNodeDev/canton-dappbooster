@@ -17,7 +17,7 @@
     "index.html",
     "public",
     "src",
-    "vendor",
+    "daml/dars",
     "scripts",
     "tsconfig.json",
     "tsconfig.app.json",

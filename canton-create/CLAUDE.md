@@ -14,8 +14,9 @@ together, see [`architecture.md`](architecture.md).
 
 ## Scaffold rules
 
-- Each app owns its contract. `scaffold/daml-tooling/` holds no Daml, only the scripts that build
-  and deploy whatever `daml/daml.yaml` the app carries.
+- Each app owns its contract. `scaffold/daml-tooling/` holds no Daml, only the scripts that work
+  on the app's: a model under `daml/daml.yaml`, prebuilt DARs in `daml/dars/`. Every app gets the
+  layer, so a script stops and says so when what it needs is missing.
 - A layer may add files and merge `scripts`, `dependencies` and `devDependencies` into the app's
   manifest. It never redefines a key an earlier layer set. `scaffold` appends to `.gitignore` and
   `README.md`, and merges `.env.example` by key, leaving out a block whose keys the file already

@@ -25,7 +25,7 @@ interfaces carry that, and every other decision hangs off them.
 
 ## The committed DARs
 
-`vendor/` holds the app's two Daml packages as binaries, so running it needs no `dpm`. Both are
+`daml/dars/` holds the app's two Daml packages as binaries, so running it needs no `dpm`. Both are
 byte-reproducible from a clean checkout at the release below, so anyone can rebuild one and compare
 it rather than trust it.
 

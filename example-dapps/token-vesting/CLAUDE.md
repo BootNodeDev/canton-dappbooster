@@ -15,10 +15,10 @@ internal seams are in [`architecture.md`](architecture.md). Deltas for this app 
   and reaches its subject through the `#api/*` subpath imports rather than a relative specifier.
 - The token's mark on every figure is the instrument mark, `icons/TokenMark`, through `DBT` in
   `utils/tokens.tsx`.
-- The Daml packages are binaries in `vendor/`, built elsewhere. A new one, or a new release of
+- The Daml packages are binaries in `daml/dars/`, built elsewhere. A new one, or a new release of
   either, lands with its column in [`architecture.md`](architecture.md#the-committed-dars) in the same
   change: source, release, size, sha256 and package id. There is no automated path: replace the
-  binary, run `sha256sum vendor/canton-token-forge.dar vendor/vesting.dar`, and update the column by
+  binary, run `sha256sum daml/dars/canton-token-forge.dar daml/dars/vesting.dar`, and update the column by
   hand.
 - `canton-token-forge.dar` comes from the tag `package.json` pins the registry to, so moving that tag
   replaces the DAR in the same change.
